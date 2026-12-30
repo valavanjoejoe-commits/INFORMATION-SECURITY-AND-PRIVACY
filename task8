@@ -1,0 +1,782 @@
+
+# NEXAPAY – DIGITAL BANKING AND PAYMENTS SECURITY ARCHITECTURE
+
+# TASK 8 – QUANTIFY RISK USING SLE, ALE AND ROSI (5 MARKS)
+
+## 8.1 Introduction
+
+Quantitative risk assessment helps NexaPay estimate the financial impact of security threats and evaluate the benefits of security investments.
+
+Three important measurements are:
+
+1. SLE – Single Loss Expectancy
+2. ALE – Annual Loss Expectancy
+3. ROSI – Return on Security Investment
+
+These calculations help NexaPay select cost-effective security controls.
+
+## 8.2 Risk Calculation Formulas
+
+### Single Loss Expectancy (SLE)
+
+SLE represents the estimated financial loss from one security incident.
+
+Formula:
+
+SLE = Asset Value × Exposure Factor
+
+### Annual Loss Expectancy (ALE)
+
+ALE represents the expected annual financial loss.
+
+Formula:
+
+ALE = SLE × Annual Rate of Occurrence (ARO)
+
+### Return on Security Investment (ROSI)
+
+ROSI measures the financial return obtained from implementing a security control.
+
+Formula:
+
+ROSI = [(Annual Risk Reduction - Control Cost) / Control Cost] × 100
+
+Annual Risk Reduction = Old ALE - New ALE
+
+Net Annual Benefit = Annual Risk Reduction - Control Cost
+
+## 8.3 Initial SLE and ALE Calculations
+
+Given:
+
+| Asset | Asset Value | Exposure Factor | ARO |
+|---|---:|---:|---:|
+| Customer Database | $2,000,000 | 40% | 0.25 |
+| Payment Gateway | $500,000 | 100% | 0.10 |
+| Employee Laptops/Credentials | $150,000 | 50% | 2.00 |
+
+### 1. Customer Database
+
+SLE = Asset Value × Exposure Factor
+
+= 2,000,000 × 0.40
+
+= $800,000
+
+ALE = SLE × ARO
+
+= 800,000 × 0.25
+
+= $200,000
+
+### 2. Payment Gateway
+
+SLE = 500,000 × 1.00
+
+= $500,000
+
+ALE = 500,000 × 0.10
+
+= $50,000
+
+### 3. Employee Laptops/Credentials
+
+SLE = 150,000 × 0.50
+
+= $75,000
+
+ALE = 75,000 × 2
+
+= $150,000
+
+### Initial Risk Calculation Table
+
+| Asset | SLE | ARO | Initial ALE |
+|---|---:|---:|---:|
+| Customer Database | $800,000 | 0.25 | $200,000 |
+| Payment Gateway | $500,000 | 0.10 | $50,000 |
+| Employee Laptops/Credentials | $75,000 | 2.00 | $150,000 |
+| TOTAL | $1,375,000 | - | $400,000 |
+
+## 8.4 Security Control Evaluation
+
+Three security controls are evaluated:
+
+1. Encryption and Data Loss Prevention (DLP) for the customer database.
+2. Payment gateway hardening.
+3. Employee security awareness training.
+
+### Control 1 – Encryption and DLP for Customer Database
+
+Given:
+
+- Control cost = $60,000/year
+- Original EF = 40%
+- New EF = 20%
+- Original ARO = 0.25
+- New ARO = 0.05
+
+New SLE:
+
+= 2,000,000 × 0.20
+
+= $400,000
+
+New ALE:
+
+= 400,000 × 0.05
+
+= $20,000
+
+Annual Risk Reduction:
+
+= 200,000 - 20,000
+
+= $180,000
+
+Net Annual Benefit:
+
+= 180,000 - 60,000
+
+= $120,000
+
+ROSI:
+
+= (120,000 / 60,000) × 100
+
+= 200%
+
+### Control 2 – Payment Gateway Hardening
+
+Given:
+
+- Control cost = $30,000/year
+- Original SLE = $500,000
+- Original ARO = 0.10
+- New ARO = 0.02
+- Exposure Factor remains 100%
+
+New ALE:
+
+= 500,000 × 0.02
+
+= $10,000
+
+Annual Risk Reduction:
+
+= 50,000 - 10,000
+
+= $40,000
+
+Net Annual Benefit:
+
+= 40,000 - 30,000
+
+= $10,000
+
+ROSI:
+
+= (10,000 / 30,000) × 100
+
+= 33.33%
+
+### Control 3 – Employee Security Awareness Training
+
+Given:
+
+- Control cost = $25,000/year
+- Original SLE = $75,000
+- Original ARO = 2
+- New ARO = 0.5
+
+New ALE:
+
+= 75,000 × 0.5
+
+= $37,500
+
+Annual Risk Reduction:
+
+= 150,000 - 37,500
+
+= $112,500
+
+Net Annual Benefit:
+
+= 112,500 - 25,000
+
+= $87,500
+
+ROSI:
+
+= (87,500 / 25,000) × 100
+
+= 350%
+
+## 8.5 SLE, ALE and ROSI Comparison Table
+
+| Control | Initial ALE | New ALE | Annual Saving | Annual Cost | Net Benefit | ROSI |
+|---|---:|---:|---:|---:|---:|---:|
+| Encryption + DLP | $200,000 | $20,000 | $180,000 | $60,000 | $120,000 | 200% |
+| Gateway Hardening | $50,000 | $10,000 | $40,000 | $30,000 | $10,000 | 33.33% |
+| Awareness Training | $150,000 | $37,500 | $112,500 | $25,000 | $87,500 | 350% |
+
+## 8.6 Ranking of Security Controls
+
+### Ranking by ROSI
+
+| Rank | Security Control | ROSI |
+|---|---|---:|
+| 1 | Awareness Training | 350% |
+| 2 | Encryption + DLP | 200% |
+| 3 | Gateway Hardening | 33.33% |
+
+### Ranking by Absolute Net Benefit
+
+| Rank | Security Control | Net Annual Benefit |
+|---|---|---:|
+| 1 | Encryption + DLP | $120,000 |
+| 2 | Awareness Training | $87,500 |
+| 3 | Gateway Hardening | $10,000 |
+
+### Why Do the Rankings Differ?
+
+ROSI measures the percentage return compared with the amount invested.
+
+Absolute net benefit measures the actual amount of money saved after deducting the control cost.
+
+Awareness training has the highest ROSI because it requires a smaller investment while reducing annual expected losses significantly.
+
+Encryption and DLP provide the highest absolute net benefit because they protect an asset with a much larger initial annual expected loss.
+
+Therefore, the highest percentage return does not always produce the highest total financial benefit.
+
+## 8.7 Sensitivity Analysis for Customer Database
+
+The original database assumptions are:
+
+- Asset Value = $2,000,000
+- Initial EF = 40%
+- New EF = 20%
+- Original ARO = 0.25
+- Control reduces ARO by 80%.
+- Control Cost = $60,000/year.
+
+### Case 1 – ARO Reduced by 50%
+
+New original ARO:
+
+= 0.25 × 0.50
+
+= 0.125
+
+New controlled ARO:
+
+= 0.125 × 0.20
+
+= 0.025
+
+Initial ALE:
+
+= 800,000 × 0.125
+
+= $100,000
+
+Controlled ALE:
+
+= 400,000 × 0.025
+
+= $10,000
+
+Annual Saving:
+
+= 100,000 - 10,000
+
+= $90,000
+
+Net Benefit:
+
+= 90,000 - 60,000
+
+= $30,000
+
+ROSI:
+
+= (30,000 / 60,000) × 100
+
+= 50%
+
+### Case 2 – ARO Increased by 50%
+
+New original ARO:
+
+= 0.25 × 1.50
+
+= 0.375
+
+New controlled ARO:
+
+= 0.375 × 0.20
+
+= 0.075
+
+Initial ALE:
+
+= 800,000 × 0.375
+
+= $300,000
+
+Controlled ALE:
+
+= 400,000 × 0.075
+
+= $30,000
+
+Annual Saving:
+
+= 300,000 - 30,000
+
+= $270,000
+
+Net Benefit:
+
+= 270,000 - 60,000
+
+= $210,000
+
+ROSI:
+
+= (210,000 / 60,000) × 100
+
+= 350%
+
+### Database Sensitivity Analysis Table
+
+| Scenario | Initial ARO | Controlled ARO | Initial ALE | New ALE | ROSI |
+|---|---:|---:|---:|---:|---:|
+| ARO Halved | 0.125 | 0.025 | $100,000 | $10,000 | 50% |
+| Original ARO | 0.250 | 0.050 | $200,000 | $20,000 | 200% |
+| ARO Increased by 50% | 0.375 | 0.075 | $300,000 | $30,000 | 350% |
+
+### Interpretation
+
+When the original ARO increases, the potential annual financial loss also increases.
+
+The security control becomes more financially beneficial because it prevents a larger expected loss.
+
+## 8.8 Gateway Recalculation When ARO Falls to 0.05
+
+Given:
+
+- Asset Value = $500,000
+- Exposure Factor = 100%
+- Revised original ARO = 0.05
+- Control reduces ARO by 80%.
+- Control Cost = $30,000/year.
+
+Initial SLE:
+
+= 500,000 × 1
+
+= $500,000
+
+Initial ALE:
+
+= 500,000 × 0.05
+
+= $25,000
+
+Controlled ARO:
+
+= 0.05 × 0.20
+
+= 0.01
+
+New ALE:
+
+= 500,000 × 0.01
+
+= $5,000
+
+Annual Saving:
+
+= 25,000 - 5,000
+
+= $20,000
+
+Net Benefit:
+
+= 20,000 - 30,000
+
+= -$10,000
+
+ROSI:
+
+= (-10,000 / 30,000) × 100
+
+= -33.33%
+
+### Decision: Accept or Transfer?
+
+The financial calculation gives a negative ROSI of -33.33%.
+
+Therefore, the control does not provide a positive direct financial return under the revised assumptions.
+
+NexaPay may consider transferring part of the residual financial risk through suitable cyber insurance, provided that the policy covers the relevant incidents.
+
+However, the organisation should not automatically accept the risk because payment gateway availability and transaction integrity are critical.
+
+A reasonable decision is to:
+
+1. Retain essential security protections.
+2. Evaluate lower-cost gateway controls.
+3. Consider cyber insurance for eligible residual losses.
+4. Accept only the remaining risk that falls within approved risk tolerance.
+
+## 8.9 Conclusion
+
+The quantitative risk assessment shows that awareness training provides the highest ROSI of 350%.
+
+Encryption and DLP provide the highest absolute net benefit of $120,000.
+
+Gateway hardening provides a positive ROSI of 33.33% under the original assumptions.
+
+The sensitivity analysis demonstrates that changes in ARO significantly affect expected annual losses and security investment returns.
+
+NexaPay should consider both financial benefits and business-critical security requirements before selecting controls.
+
+---
+
+# TASK 9 – DESIGN A LAYERED SECURITY-CONTROL ARCHITECTURE (5 MARKS)
+
+## 9.1 Introduction
+
+A layered security architecture uses multiple security controls to protect information systems from different types of cyber threats.
+
+NexaPay adopts the Defence in Depth approach to protect its six critical assets.
+
+The architecture combines administrative, technical and physical controls.
+
+## 9.2 Selection of Security Controls
+
+The following security controls are proposed for NexaPay.
+
+| No. | Security Control | Category | Main Purpose | Protected Assets |
+|---|---|---|---|---|
+| 1 | Security Awareness Training | Administrative | Reduce phishing risks | Employee Laptops |
+| 2 | Access Control Policy | Administrative | Restrict unauthorised access | All Assets |
+| 3 | Incident Response Policy | Administrative | Manage security incidents | All Assets |
+| 4 | Multi-Factor Authentication | Technical | Verify user identity | PII Database, API, Ledger |
+| 5 | Encryption | Technical | Protect sensitive information | PII Database, Ledger, Audit Logs |
+| 6 | Web Application Firewall | Technical | Protect web applications | Public Website, Payment API |
+| 7 | Intrusion Detection System | Technical | Detect suspicious activities | API, Website, Network |
+| 8 | Endpoint Detection and Response | Technical | Detect and contain malware | Employee Laptops, Servers |
+| 9 | Network Segmentation | Technical | Limit attack movement | API, Database, Ledger |
+| 10 | DDoS Protection | Technical | Reduce malicious traffic | Public Website, Payment API |
+| 11 | CCTV Monitoring | Physical | Monitor restricted areas | Servers and Data Centres |
+| 12 | Biometric Access Control | Physical | Restrict physical access | Database and Server Rooms |
+| 13 | Secure Server Room Locks | Physical | Prevent unauthorised entry | Transaction Ledger, Audit Logs |
+
+## 9.3 Allocation of Controls to Six Assets
+
+| Asset | Selected Security Controls |
+|---|---|
+| Customer PII Database | Encryption, MFA, RBAC, DLP, database monitoring, biometric access |
+| Payment-Gateway API | WAF, MFA for administrators, rate limiting, DDoS protection, network segmentation |
+| Transaction Ledger | Encryption, digital signatures, EDR, backups, restricted access |
+| Public Website | WAF, firewall, IDS, CDN, DDoS protection |
+| Employee Laptops | EDR, antivirus, MFA, security awareness training, device management |
+| Audit Logs | Encryption, restricted access, digital signatures, SIEM, protected log storage |
+
+## 9.4 Defence-in-Depth Attack Path
+
+Scenario:
+
+An attacker sends a phishing email to a NexaPay employee, steals login credentials and attempts to access the transaction ledger.
+
+### Attack Path Diagram
+
+```text
+       PHISHING EMAIL
+              |
+              v
+       EMAIL SECURITY
+              |
+       Blocks suspicious
+           messages
+              |
+              v
+       EMPLOYEE TRAINING
+              |
+       Employee identifies
+         suspicious email
+              |
+              v
+       STOLEN CREDENTIAL
+              |
+              v
+        MFA PROTECTION
+              |
+       Blocks unauthorised
+          authentication
+              |
+              v
+        ACCESS CONTROL
+              |
+       Checks user permissions
+              |
+              v
+       NETWORK SEGMENTATION
+              |
+       Restricts access to
+        transaction ledger
+              |
+              v
+       SIEM / EDR MONITORING
+              |
+       Detects suspicious
+         login activity
+              |
+              v
+        INCIDENT RESPONSE
+              |
+       Contains the incident
+```
+
+### Explanation
+
+1. Email Security: Filters suspicious phishing messages.
+2. Employee Training: Helps employees identify fraudulent messages.
+3. MFA: Prevents many stolen-password-only login attempts.
+4. Access Control: Restricts users according to their roles.
+5. Network Segmentation: Limits access to critical financial systems.
+6. SIEM and EDR: Detect suspicious login and endpoint activity.
+7. Incident Response: Helps contain and investigate the incident.
+
+The attack path shows that multiple security layers protect the transaction ledger even if an earlier security control fails.
+
+## 9.5 Combined Phishing Defence Calculation
+
+Given:
+
+- Total phishing emails = 500
+- Original click rate = 18%
+- Click rate after awareness training = 6%
+- Credential submission rate = 30%
+- Mail filter effectiveness = 80%
+- MFA effectiveness = 95%
+
+### Step 1: Calculate Emails After Filtering
+
+Mail filter blocks 80%.
+
+Remaining emails:
+
+= 500 × 0.20
+
+= 100 emails
+
+### Step 2: Calculate Clicks After Awareness Training
+
+New click rate = 6%
+
+Clicks:
+
+= 100 × 0.06
+
+= 6 users
+
+### Step 3: Calculate Credential Submissions
+
+Credential submissions:
+
+= 6 × 0.30
+
+= 1.8 users
+
+### Step 4: Calculate Compromised Accounts After MFA
+
+MFA blocks 95% of credential misuse.
+
+Remaining misuse rate:
+
+= 100 - 95
+
+= 5%
+
+Expected compromised accounts:
+
+= 1.8 × 0.05
+
+= 0.09 accounts
+
+### Combined Defence Calculation Table
+
+| Stage | Result |
+|---|---:|
+| Total Emails Sent | 500 |
+| Emails After Filtering | 100 |
+| Click Rate After Training | 6% |
+| Users Who Click | 6 |
+| Credential Submission Rate | 30% |
+| Credential Submissions | 1.8 |
+| MFA Protection | 95% |
+| Expected Compromised Accounts | 0.09 |
+
+### Comparison with Original Campaign
+
+Original expected compromised accounts:
+
+= 27
+
+After combined protection:
+
+= 0.09
+
+Expected Reduction:
+
+= 27 - 0.09
+
+= 26.91 accounts
+
+Percentage Reduction:
+
+= (26.91 / 27) × 100
+
+= 99.67%
+
+Therefore, the combined security controls reduce the expected compromised accounts by approximately 99.67%.
+
+Note: These are expected values from a simplified independent-control model, not actual measured campaign results.
+
+## 9.6 Security Control Traceability Matrix
+
+The following matrix links security controls to CIA goals and security policy clauses.
+
+Policy Clause Reference:
+
+- C1: Acceptable Use Policy
+- C2: Access Control Policy
+- C3: Data Protection Policy
+- C4: Incident Response Policy
+- C5: Backup and Business Continuity Policy
+
+| Security Control | CIA Goal | Policy Clause | Control Purpose |
+|---|---|---|---|
+| Security Awareness Training | Confidentiality | C1 | Prevent phishing |
+| Access Control Policy | Confidentiality | C2 | Restrict unauthorised access |
+| MFA | Confidentiality | C2 | Verify user identities |
+| Encryption | Confidentiality | C3 | Protect sensitive data |
+| Digital Signatures | Integrity | C3 | Verify transaction authenticity |
+| WAF | Integrity and Availability | C1, C3 | Protect web applications |
+| IDS | Integrity and Availability | C4 | Detect suspicious activities |
+| EDR | Confidentiality, Integrity and Availability | C1, C4 | Detect endpoint threats |
+| Network Segmentation | Confidentiality and Availability | C2 | Restrict network access |
+| DDoS Protection | Availability | C4 | Reduce malicious traffic |
+| Offline Backups | Availability and Integrity | C5 | Support system recovery |
+| CCTV | Confidentiality and Integrity | C1, C4 | Monitor physical access |
+| Biometric Access | Confidentiality | C2 | Restrict physical access |
+
+## 9.7 Single Points of Failure Analysis
+
+A Single Point of Failure (SPOF) is a component whose failure can disrupt an important system or security function.
+
+NexaPay must identify and reduce these weaknesses.
+
+| Single Point of Failure | Possible Impact | Compensating Control |
+|---|---|---|
+| Single authentication server | Users may lose access | Redundant authentication servers |
+| Single firewall | Network protection may fail | High-availability firewall pair |
+| Single database server | Customer services may stop | Database replication and failover |
+| Single SIEM server | Central monitoring may become unavailable | Redundant logging and monitoring infrastructure |
+| Single backup location | Backups may become unavailable | Geographically separated immutable backups |
+| Single network connection | Regional connectivity may fail | Multiple network providers and routes |
+| Single encryption key management system | Encrypted data may become inaccessible | Secure key backups and redundant key management |
+| Single DDoS protection provider | Traffic filtering may become unavailable | Secondary protection and provider contingency planning |
+
+## 9.8 Importance of Redundancy
+
+Redundancy ensures that critical security components remain operational when one component fails.
+
+NexaPay should implement:
+
+1. High-availability firewalls.
+2. Database replication.
+3. Multiple network connections.
+4. Geographically distributed backups.
+5. Redundant monitoring systems.
+6. Backup authentication services.
+7. Disaster recovery infrastructure.
+
+These measures improve system availability and reduce business disruption.
+
+## 9.9 Conclusion
+
+The proposed layered security architecture combines administrative, technical and physical controls to protect NexaPay's six critical assets.
+
+The phishing calculation demonstrates that combining email filtering, awareness training and MFA reduces expected account compromises significantly.
+
+The traceability matrix connects security controls to CIA goals and organisational policies.
+
+The single-point-of-failure analysis identifies infrastructure weaknesses and recommends redundancy to improve reliability.
+
+The Defence in Depth approach provides multiple security layers, helping NexaPay maintain confidentiality, integrity and availability.
+
+---
+
+# OVERALL PROJECT CONCLUSION
+
+The NexaPay Information Security Architecture project provides an integrated framework for securing a digital banking and payment platform.
+
+Task 1 identifies critical assets and security requirements.
+
+Task 2 classifies cyberattacks and maps them to security goals.
+
+Task 3 develops security policies and technical mechanisms.
+
+Task 4 analyses malware and proposes security controls.
+
+Task 5 models phishing exposure and evaluates security awareness, email filtering and MFA.
+
+Task 6 calculates DDoS impact and evaluates traffic mitigation.
+
+Task 7 compares risk-assessment frameworks and develops a qualitative risk register.
+
+Task 8 calculates SLE, ALE and ROSI to evaluate security investments.
+
+Task 9 develops a layered security architecture and validates the combined security controls.
+
+The proposed framework supports a scalable, reliable and secure digital banking environment through continuous monitoring, risk management, technical protection and business continuity.
+
+## Technologies and Concepts Used
+
+- Python
+- GitHub
+- Markdown
+- CIA Triad
+- X.800 Security Services
+- Information Security Architecture
+- NIST SP 800-30
+- ISO/IEC 27005
+- OCTAVE
+- SLE, ALE and ROSI
+- Multi-Factor Authentication
+- Encryption
+- Malware Analysis
+- Phishing Modelling
+- DDoS Modelling
+- Defence in Depth
+
+## PROJECT STATUS
+
+- Task 1 – Completed
+- Task 2 – Completed
+- Task 3 – Completed
+- Task 4 – Completed
+- Task 5 – Completed
+- Task 6 – Completed
+- Task 7 – Completed
+- Task 8 – Completed
+- Task 9 – Completed
+
+**END OF NEXAPAY SECURITY ARCHITECTURE PROJECT**
