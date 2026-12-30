@@ -1,0 +1,795 @@
+
+# NEXAPAY – DIGITAL BANKING AND PAYMENTS SECURITY ARCHITECTURE
+
+# TASK 5 – MODEL A PHISHING AND SOCIAL-ENGINEERING CAMPAIGN (4 MARKS)
+
+## 5.1 Introduction
+
+Phishing is a cyberattack in which attackers use fake emails, messages or websites to trick users into revealing confidential information.
+
+NexaPay handles sensitive customer information and financial transactions. Therefore, phishing protection is essential to prevent credential theft and unauthorised account access.
+
+## 5.2 Phishing Funnel Calculation
+
+Given:
+
+- Total phishing emails sent = 500
+- Click rate = 18%
+- Credential submission rate = 30% of users who click
+
+### Step 1: Calculate the Number of Users Who Click
+
+Formula:
+
+Number of Clicks = Total Emails × Click Rate
+
+= 500 × 18/100
+
+= 500 × 0.18
+
+= 90 users
+
+### Step 2: Calculate the Number of Users Who Submit Credentials
+
+Formula:
+
+Credential Submissions = Number of Clicks × Submission Rate
+
+= 90 × 30/100
+
+= 90 × 0.30
+
+= 27 users
+
+### Phishing Funnel Result
+
+| Stage | Number |
+|---|---:|
+| Emails Sent | 500 |
+| Users Who Click | 90 |
+| Users Who Submit Credentials | 27 |
+| Potentially Compromised Accounts | 27 |
+
+Therefore, 27 accounts are potentially compromised without additional protection.
+
+## 5.3 Effectiveness of Security Defences
+
+The following security mechanisms are evaluated:
+
+1. Mail Filter: Blocks 80% of phishing emails before delivery.
+2. MFA: Blocks 95% of credential misuse.
+3. Combined Protection: Uses both mail filtering and MFA.
+
+### Case 1: Without Any Security Defence
+
+Potential compromised accounts:
+
+= 27
+
+### Case 2: With Mail Filter Only
+
+Mail filter blocks 80% of 500 emails.
+
+Delivered emails:
+
+= 500 × 20/100
+
+= 100 emails
+
+Users who click:
+
+= 100 × 18/100
+
+= 18 users
+
+Users who submit credentials:
+
+= 18 × 30/100
+
+= 5.4 users
+
+Expected compromised accounts = 5.4
+
+### Case 3: With MFA Only
+
+MFA blocks 95% of credential misuse.
+
+Remaining misuse rate:
+
+= 100 - 95
+
+= 5%
+
+Expected compromised accounts:
+
+= 27 × 5/100
+
+= 1.35 accounts
+
+### Case 4: With Both Mail Filter and MFA
+
+After mail filtering:
+
+= 5.4 credential submissions
+
+After MFA:
+
+= 5.4 × 5/100
+
+= 0.27 accounts
+
+Expected compromised accounts = 0.27
+
+## 5.4 Defence Effectiveness Comparison
+
+| Security Defence | Expected Compromised Accounts |
+|---|---:|
+| No Defence | 27 |
+| Mail Filter Only | 5.4 |
+| MFA Only | 1.35 |
+| Mail Filter + MFA | 0.27 |
+
+### Interpretation
+
+- Mail filtering reduces phishing exposure by blocking malicious emails.
+- MFA reduces the possibility of stolen credentials being misused.
+- Combining both controls provides the strongest protection in this model.
+
+Note: These are expected statistical values, so fractional account values represent averages across repeated campaigns.
+
+## 5.5 Types of Social-Engineering Attacks
+
+| Attack Type | Meaning | NexaPay-Specific Example |
+|---|---|---|
+| Phishing | Fake messages sent to many users to steal information | Fake NexaPay login email sent to customers |
+| Spear Phishing | Targeted phishing aimed at a specific person | Fake finance-related email targeting NexaPay's finance manager |
+| Pretexting | Creating a false identity or story to obtain information | An attacker pretending to be IT support and requesting employee details |
+| Baiting | Offering something attractive to trick a victim | An employee is tempted to open an unknown USB device advertised as a free software tool |
+| Tailgating | Entering a restricted area by following an authorised person | An unauthorised visitor follows an employee into the NexaPay server room |
+
+## 5.6 Security Awareness Programme
+
+NexaPay should conduct regular security awareness training to educate employees and customers about social-engineering attacks.
+
+### Awareness Activities
+
+1. Conduct phishing awareness training.
+2. Teach employees how to identify suspicious emails.
+3. Explain the importance of MFA.
+4. Conduct simulated phishing exercises.
+5. Provide a simple security incident reporting process.
+6. Conduct regular cybersecurity awareness sessions.
+
+### Measurable Awareness Indicators
+
+| Indicator | Initial Example | Target Value |
+|---|---:|---:|
+| Phishing Click Rate | 18% | Below 5% |
+| Phishing Report Rate | 20% | Above 80% |
+| Average Time to Report | 30 minutes | Below 10 minutes |
+| MFA Adoption | 70% | 100% of eligible accounts |
+| Training Completion | 60% | Above 95% |
+
+These are proposed targets, not measured NexaPay results.
+
+## 5.7 Conclusion
+
+The phishing model shows that 27 accounts could be compromised without protection.
+
+Mail filtering and MFA significantly reduce the expected number of compromised accounts.
+
+The combined implementation of email filtering, MFA and security awareness training provides stronger protection against phishing and social-engineering attacks.
+
+---
+
+# TASK 6 – BUILD A DoS/DDoS IMPACT MODEL (5 MARKS)
+
+## 6.1 Introduction
+
+Denial-of-Service (DoS) attacks attempt to make a service unavailable by overwhelming its resources.
+
+Distributed Denial-of-Service (DDoS) attacks use multiple devices to generate large amounts of malicious traffic.
+
+NexaPay's payment gateway must remain available even during high-volume attacks.
+
+## 6.2 Total Offered Load Calculation
+
+Given:
+
+- Payment gateway capacity = 10,000 requests/second
+- Normal legitimate traffic = 3,000 requests/second
+- Number of bots = 20,000
+- Requests sent by each bot = 2 requests/second
+
+### Step 1: Calculate Attack Traffic
+
+Formula:
+
+Attack Traffic = Number of Bots × Requests per Bot
+
+= 20,000 × 2
+
+= 40,000 requests/second
+
+### Step 2: Calculate Total Offered Load
+
+Formula:
+
+Total Load = Legitimate Traffic + Attack Traffic
+
+= 3,000 + 40,000
+
+= 43,000 requests/second
+
+### Step 3: Calculate Utilisation
+
+Formula:
+
+Utilisation = (Total Offered Load / System Capacity) × 100
+
+= (43,000 / 10,000) × 100
+
+= 430%
+
+### Step 4: Calculate Legitimate Throughput Served
+
+Since service is proportional to offered load:
+
+Legitimate Throughput = System Capacity × (Legitimate Traffic / Total Offered Load)
+
+= 10,000 × (3,000 / 43,000)
+
+= 697.67 requests/second
+
+Approximately 698 legitimate requests per second are served.
+
+### Calculation Results
+
+| Parameter | Result |
+|---|---:|
+| Legitimate Traffic | 3,000 req/s |
+| Attack Traffic | 40,000 req/s |
+| Total Offered Load | 43,000 req/s |
+| System Capacity | 10,000 req/s |
+| Utilisation | 430% |
+| Legitimate Throughput Served | Approximately 698 req/s |
+
+## 6.3 Difference Between DoS and DDoS
+
+| Feature | DoS | DDoS |
+|---|---|---|
+| Meaning | Denial-of-Service | Distributed Denial-of-Service |
+| Source | Usually one attacking source | Multiple attacking sources |
+| Traffic | Generated from a single source | Generated from many devices |
+| Detection | Generally easier to identify the source | More difficult to identify all sources |
+| Impact | Can disrupt services | Can overwhelm large systems |
+| Example | One system floods a server with requests | A botnet floods NexaPay's payment gateway |
+
+## 6.4 Types of DoS/DDoS Attacks
+
+### 1. Volumetric Attack
+
+A volumetric attack attempts to overwhelm network bandwidth with large amounts of traffic.
+
+Example:
+
+A botnet sends excessive network traffic towards NexaPay's public website.
+
+Protection:
+- DDoS scrubbing
+- CDN
+- Anycast routing
+- Traffic filtering
+
+### 2. Protocol Attack (SYN Flood)
+
+A SYN flood targets network protocol resources by creating numerous incomplete TCP connection requests.
+
+Example:
+
+An attacker sends large numbers of incomplete connection requests to NexaPay's payment gateway.
+
+Protection:
+- SYN cookies
+- Firewall
+- Connection rate limiting
+- Network monitoring
+
+### 3. Application-Layer Attack
+
+An application-layer attack targets application resources using excessive requests.
+
+Example:
+
+An attacker generates large numbers of requests to NexaPay's login or payment endpoints.
+
+Protection:
+- Web Application Firewall
+- Rate limiting
+- Bot detection
+- Request validation
+
+## 6.5 SYN Flood Backlog Calculation
+
+Given:
+
+- SYN packets per second = 40
+- Backlog capacity = 1,024 half-open entries
+- Expiration time = 60 seconds
+
+### Step 1: Calculate Time to Fill the Backlog
+
+Formula:
+
+Time to Fill = Backlog Capacity / SYN Packets per Second
+
+= 1,024 / 40
+
+= 25.6 seconds
+
+Therefore, the backlog fills in approximately 25.6 seconds under the stated assumptions.
+
+### Step 2: Calculate Steady-State Half-Open Demand
+
+Formula:
+
+Half-Open Demand = SYN Packets per Second × Expiration Time
+
+= 40 × 60
+
+= 2,400 entries
+
+### Results
+
+| Parameter | Result |
+|---|---:|
+| SYN Rate | 40 packets/second |
+| Backlog Capacity | 1,024 entries |
+| Expiration Time | 60 seconds |
+| Time to Fill | 25.6 seconds |
+| Steady-State Demand | 2,400 entries |
+| Excess Demand | 1,376 entries |
+
+### SYN Cookie Protection
+
+SYN cookies protect the server against excessive half-open connection requests.
+
+They avoid allocating normal connection state immediately when an initial connection request arrives.
+
+Instead, the server uses a specially constructed response to validate the client's ability to complete the connection.
+
+This reduces the need to store half-open connection entries and protects backlog resources.
+
+## 6.6 Evaluation of DDoS Mitigation Techniques
+
+| Mitigation | Function | Advantages | Limitations |
+|---|---|---|---|
+| Scrubbing/CDN | Filters malicious traffic | Reduces attack traffic | Requires suitable provider capacity |
+| Rate Limiting | Restricts excessive requests | Protects application resources | May affect legitimate high-volume users |
+| Blackhole Routing | Discards traffic to a targeted destination | Can protect wider infrastructure | Also discards legitimate traffic to that destination |
+| Anycast | Distributes traffic across multiple network locations | Improves distribution and resilience | Does not independently eliminate attacks |
+
+## 6.7 Load After 90% Traffic Scrubbing
+
+Given:
+
+- Attack traffic = 40,000 requests/second
+- Scrubbing effectiveness = 90%
+- Legitimate traffic = 3,000 requests/second
+
+### Step 1: Calculate Remaining Attack Traffic
+
+Remaining Attack Traffic:
+
+= 40,000 × 10/100
+
+= 4,000 requests/second
+
+### Step 2: Calculate Total Load After Scrubbing
+
+Total Load:
+
+= Legitimate Traffic + Remaining Attack Traffic
+
+= 3,000 + 4,000
+
+= 7,000 requests/second
+
+### Step 3: Calculate New Utilisation
+
+= (7,000 / 10,000) × 100
+
+= 70%
+
+### Results
+
+| Parameter | Before Scrubbing | After Scrubbing |
+|---|---:|---:|
+| Legitimate Traffic | 3,000 | 3,000 |
+| Attack Traffic | 40,000 | 4,000 |
+| Total Traffic | 43,000 | 7,000 |
+| Utilisation | 430% | 70% |
+
+The 90% scrubbing mechanism reduces the total traffic to 7,000 requests/second, which is within the gateway capacity.
+
+## 6.8 Botnet-Size Sensitivity Analysis
+
+Given:
+
+- Gateway capacity = 10,000 requests/second
+- Legitimate traffic = 3,000 requests/second
+- Each bot sends 2 requests/second
+
+Formula:
+
+Attack Traffic = Number of Bots × 2
+
+Minimum Scrubbing Percentage:
+
+= [(Attack Traffic + Legitimate Traffic - Capacity) / Attack Traffic] × 100
+
+If total traffic is already within capacity, the required scrubbing percentage is 0%.
+
+### Calculation for 20,000 Bots
+
+Attack traffic:
+
+= 20,000 × 2
+
+= 40,000 requests/second
+
+Required scrubbing:
+
+= [(40,000 + 3,000 - 10,000) / 40,000] × 100
+
+= (33,000 / 40,000) × 100
+
+= 82.5%
+
+### Botnet Sensitivity Table
+
+| Number of Bots | Attack Traffic (req/s) | Total Load (req/s) | Minimum Scrubbing |
+|---|---:|---:|---:|
+| 20,000 | 40,000 | 43,000 | 82.50% |
+| 50,000 | 100,000 | 103,000 | 93.00% |
+| 100,000 | 200,000 | 203,000 | 96.50% |
+| 150,000 | 300,000 | 303,000 | 97.67% |
+| 200,000 | 400,000 | 403,000 | 98.25% |
+
+### Interpretation
+
+As the number of attacking bots increases, a higher percentage of attack traffic must be removed to maintain the payment gateway within its capacity.
+
+## 6.9 Conclusion
+
+The DDoS model shows that 20,000 bots can generate 40,000 malicious requests per second.
+
+Together with legitimate traffic, the total offered load reaches 43,000 requests per second, which exceeds the gateway capacity.
+
+A 90% scrubbing mechanism reduces the total load to 7,000 requests per second.
+
+Therefore, NexaPay should implement DDoS scrubbing, rate limiting, SYN cookies, CDN protection, anycast routing and continuous traffic monitoring.
+
+---
+
+# TASK 7 – COMPARE RISK-ASSESSMENT FRAMEWORKS AND CONSTRUCT A QUALITATIVE RISK REGISTER (5 MARKS)
+
+## 7.1 Introduction
+
+Risk assessment is the process of identifying, analysing and evaluating potential security threats to an organisation.
+
+NexaPay uses risk assessment to identify important vulnerabilities, estimate their impact and select suitable security controls.
+
+Three recognised risk-assessment frameworks are compared below.
+
+## 7.2 Comparison of Risk-Assessment Frameworks
+
+| Feature | NIST SP 800-30 | ISO/IEC 27005 | OCTAVE |
+|---|---|---|---|
+| Approach | Threat-based risk assessment | Information security risk management | Asset-focused risk assessment |
+| Main Focus | Threats, vulnerabilities and impacts | Identifying and treating information security risks | Critical assets and organisational security practices |
+| Output | Risk assessment report | Risk evaluation and treatment plan | Asset-based risk profile |
+| Strength | Detailed risk analysis | Supports continuous risk management | Focuses on important organisational assets |
+| Suitability for NexaPay | Useful for analysing cyber threats | Useful for managing financial and regulatory risks | Useful for identifying critical business assets |
+
+### Selected Framework
+
+NexaPay can use NIST SP 800-30 as its primary assessment methodology, supported by ISO/IEC 27005 for ongoing risk treatment and management.
+
+OCTAVE can provide additional asset-focused analysis.
+
+## 7.3 Identification of Threats and Vulnerabilities
+
+The following threat-vulnerability pairs are identified across NexaPay's six assets.
+
+| Risk ID | Asset | Threat | Vulnerability |
+|---|---|---|---|
+| R1 | Customer PII Database | Data breach | Weak access control |
+| R2 | Customer PII Database | Insider data theft | Excessive employee privileges |
+| R3 | Payment-Gateway API | Replay attack | Missing or inadequate request freshness validation |
+| R4 | Payment-Gateway API | DDoS attack | Insufficient traffic protection |
+| R5 | Transaction Ledger | Ransomware | Inadequate endpoint protection |
+| R6 | Transaction Ledger | Transaction modification | Weak integrity verification |
+| R7 | Public Website | SQL injection | Insufficient input validation |
+| R8 | Public Website | DDoS attack | Limited traffic filtering |
+| R9 | Employee Laptops | Phishing | Lack of security awareness |
+| R10 | Audit Logs | Log tampering | Weak log access restrictions |
+
+## 7.4 Qualitative Risk Scoring Method
+
+NexaPay uses a 5 × 5 risk matrix.
+
+Risk Score Formula:
+
+Risk Score = Likelihood × Impact
+
+### Likelihood Scale
+
+| Score | Likelihood | Description |
+|---|---|---|
+| 1 | Rare | Very unlikely |
+| 2 | Unlikely | Low probability |
+| 3 | Possible | May occur |
+| 4 | Likely | Expected to occur |
+| 5 | Almost Certain | Very frequent or highly expected |
+
+### Impact Scale
+
+| Score | Impact | Description |
+|---|---|---|
+| 1 | Insignificant | Minimal effect |
+| 2 | Minor | Limited operational impact |
+| 3 | Moderate | Noticeable business impact |
+| 4 | Major | Serious business disruption |
+| 5 | Severe | Critical financial or business impact |
+
+## 7.5 5 × 5 Risk Assessment Matrix
+
+| Likelihood / Impact | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 5 | Medium | Medium | High | Critical | Critical |
+| 4 | Low | Medium | High | High | Critical |
+| 3 | Low | Medium | Medium | High | High |
+| 2 | Low | Low | Medium | Medium | High |
+| 1 | Low | Low | Low | Low | Medium |
+
+### Risk Thresholds
+
+| Risk Score | Risk Level |
+|---|---|
+| 1–4 | Low |
+| 5–9 | Medium |
+| 10–16 | High |
+| 17–25 | Critical |
+
+## 7.6 Risk Register with Scores
+
+The following scores are illustrative initial assessments for the NexaPay scenario.
+
+| Risk ID | Asset | Likelihood | Impact | Score | Risk Level |
+|---|---|---:|---:|---:|---|
+| R1 | Customer PII Database | 4 | 5 | 20 | Critical |
+| R2 | Customer PII Database | 3 | 5 | 15 | High |
+| R3 | Payment-Gateway API | 4 | 4 | 16 | High |
+| R4 | Payment-Gateway API | 5 | 5 | 25 | Critical |
+| R5 | Transaction Ledger | 4 | 5 | 20 | Critical |
+| R6 | Transaction Ledger | 3 | 5 | 15 | High |
+| R7 | Public Website | 3 | 4 | 12 | High |
+| R8 | Public Website | 4 | 4 | 16 | High |
+| R9 | Employee Laptops | 4 | 4 | 16 | High |
+| R10 | Audit Logs | 3 | 4 | 12 | High |
+
+## 7.7 Risk Treatment Plan for the Five Highest Risks
+
+Risk treatment includes four main approaches:
+
+1. Mitigate
+2. Transfer
+3. Avoid
+4. Accept
+
+### Risk 1 – Customer PII Database Breach
+
+Risk Score = 20
+
+Treatment: Mitigate
+
+Justification:
+
+- Implement encryption.
+- Apply MFA.
+- Use Role-Based Access Control.
+- Monitor database access.
+- Perform regular security audits.
+
+### Risk 2 – Payment-Gateway DDoS Attack
+
+Risk Score = 25
+
+Treatment: Mitigate
+
+Justification:
+
+- Implement DDoS scrubbing.
+- Use CDN and anycast.
+- Apply rate limiting.
+- Maintain redundant infrastructure.
+
+### Risk 3 – Transaction Ledger Ransomware
+
+Risk Score = 20
+
+Treatment: Mitigate
+
+Justification:
+
+- Implement EDR.
+- Use network segmentation.
+- Maintain offline and immutable backups.
+- Test disaster recovery procedures.
+
+### Risk 4 – Payment-Gateway Replay Attack
+
+Risk Score = 16
+
+Treatment: Mitigate
+
+Justification:
+
+- Implement request freshness validation.
+- Use unique transaction identifiers.
+- Verify transaction authenticity.
+- Reject previously processed requests.
+
+### Risk 5 – Employee Phishing Attack
+
+Risk Score = 16
+
+Treatment: Mitigate
+
+Justification:
+
+- Conduct phishing awareness training.
+- Implement email filtering.
+- Use MFA.
+- Monitor suspicious login attempts.
+
+Note: The five highest risks include the three Critical risks and the two highest-ranked High risks. Risk scores are scenario assumptions and should be reviewed using actual NexaPay incident and control data.
+
+## 7.8 Classification of Security Controls
+
+Security controls can be classified according to their implementation and purpose.
+
+### A. Administrative Controls
+
+Administrative controls include policies, procedures and employee training.
+
+Examples:
+
+- Security awareness training
+- Access control policies
+- Incident response policies
+- Employee background verification
+- Risk assessment procedures
+
+### B. Technical Controls
+
+Technical controls use technology to protect information systems.
+
+Examples:
+
+- Firewall
+- Encryption
+- MFA
+- Antivirus
+- IDS and IPS
+- SIEM
+- EDR
+- DDoS protection
+
+### C. Physical Controls
+
+Physical controls protect buildings, equipment and infrastructure.
+
+Examples:
+
+- CCTV cameras
+- Biometric access systems
+- Security guards
+- Server room locks
+- Access cards
+
+## 7.9 Controls According to Their Security Function
+
+| Control | Category | Function |
+|---|---|---|
+| Security Awareness Training | Administrative | Preventive |
+| Access Control Policy | Administrative | Preventive |
+| Incident Response Procedure | Administrative | Corrective |
+| Firewall | Technical | Preventive |
+| Encryption | Technical | Preventive |
+| IDS | Technical | Detective |
+| SIEM | Technical | Detective |
+| Backup and Recovery | Technical | Corrective |
+| CCTV | Physical | Detective |
+| Server Room Locks | Physical | Preventive |
+| Security Guards | Physical | Preventive |
+| Equipment Recovery Procedures | Physical / Administrative | Corrective |
+
+## 7.10 Risk Management Process
+
+The proposed NexaPay risk management process follows these steps:
+
+1. Identify critical assets.
+2. Identify threats and vulnerabilities.
+3. Analyse likelihood and impact.
+4. Calculate risk scores.
+5. Classify risks as Low, Medium, High or Critical.
+6. Select suitable risk treatments.
+7. Implement security controls.
+8. Monitor and review risks regularly.
+
+## 7.11 Conclusion
+
+NIST SP 800-30, ISO/IEC 27005 and OCTAVE provide useful approaches for identifying and managing information security risks.
+
+The NexaPay risk register identifies ten threat-vulnerability pairs across six important assets.
+
+The 5 × 5 risk matrix helps prioritise security risks according to their likelihood and impact.
+
+The proposed risk treatment plan focuses on customer data protection, DDoS prevention, ransomware protection, transaction integrity and employee phishing awareness.
+
+The classification of administrative, technical and physical controls supports the implementation of a complete security architecture.
+
+---
+
+# OVERALL PROJECT CONCLUSION
+
+The NexaPay Information Security Architecture project develops an integrated security framework for a digital banking and payments platform.
+
+Task 1 identifies important assets and defines security requirements.
+
+Task 2 classifies cyberattacks and maps them to security goals.
+
+Task 3 establishes security policies and technical mechanisms.
+
+Task 4 analyses malware samples and proposes suitable protection mechanisms.
+
+Task 5 calculates phishing exposure and evaluates email filtering and MFA.
+
+Task 6 models DDoS traffic, calculates system utilisation and evaluates mitigation methods.
+
+Task 7 compares risk-assessment frameworks and develops a qualitative risk register.
+
+The proposed framework combines preventive, detective and corrective controls to protect confidentiality, integrity and availability.
+
+It provides a foundation for a scalable, reliable and secure digital banking environment.
+
+## Technologies and Concepts Used
+
+- Python
+- GitHub
+- Markdown
+- Information Security Architecture
+- CIA Triad
+- X.800 Security Services
+- Multi-Factor Authentication
+- Risk Assessment
+- NIST SP 800-30
+- ISO/IEC 27005
+- OCTAVE
+- Malware Analysis
+- Phishing Modelling
+- DDoS Modelling
+
+## Project Status
+
+- Task 1: Completed
+- Task 2: Completed
+- Task 3: Completed
+- Task 4: Completed
+- Task 5: Completed
+- Task 6: Completed
+- Task 7: Completed
+
+**End of Project**
