@@ -1,0 +1,395 @@
+
+# TASK 3 – DESIGN SECURITY POLICIES AND MECHANISMS (4 MARKS)
+
+## 3.1 Introduction
+
+Security policies define the rules and procedures that employees and users must follow to protect NexaPay's information systems.
+
+Security mechanisms are technical methods used to enforce these policies and protect the organisation against cyber threats.
+
+NexaPay uses five major security policy areas:
+
+1. Acceptable Use Policy
+2. Access Control Policy
+3. Data Protection Policy
+4. Incident Response Policy
+5. Backup and Business Continuity Policy
+
+## 3.2 Five-Clause Security Policy
+
+### Clause 1 – Acceptable Use Policy
+
+All employees must use NexaPay devices, networks and applications only for authorised business purposes.
+
+Employees must not install unauthorised software, access suspicious websites or share company credentials.
+
+Security Mechanism:
+- Authentication Exchange
+- Access Control
+
+Control Type: Preventive
+
+### Clause 2 – Access Control Policy
+
+All users must receive access according to their job responsibilities.
+
+Role-Based Access Control (RBAC) must be implemented. Multi-Factor Authentication (MFA) must be used for sensitive accounts and privileged access.
+
+Unauthorised access must be monitored and restricted.
+
+Security Mechanism:
+- Access Control
+- Authentication Exchange
+
+Control Type: Preventive and Detective
+
+### Clause 3 – Data Protection Policy
+
+All sensitive customer information and financial records must be protected against unauthorised access and modification.
+
+Sensitive data must be encrypted during storage and transmission. Digital signatures and integrity verification must be used where appropriate.
+
+Security Mechanism:
+- Encipherment
+- Digital Signature
+- Data Integrity
+
+Control Type: Preventive and Detective
+
+### Clause 4 – Incident Response Policy
+
+All employees must immediately report suspected security incidents.
+
+The security team must identify, investigate, contain and recover from security incidents.
+
+Security events must be recorded and investigated through centralised monitoring.
+
+Security Mechanism:
+- Digital Signature
+- Notarization
+- Data Integrity
+
+Control Type: Detective and Corrective
+
+### Clause 5 – Backup and Business Continuity Policy
+
+NexaPay must maintain regular backups of customer information, transaction records and critical systems.
+
+Backups must be encrypted, protected from unauthorised modification and periodically tested.
+
+The organisation must maintain a disaster recovery plan to restore important services after a security incident.
+
+Security Mechanism:
+- Encipherment
+- Data Integrity
+- Access Control
+
+Control Type: Preventive and Corrective
+
+## 3.3 Policy-to-Mechanism Mapping Matrix
+
+| Policy Clause | Security Mechanism | Control Type |
+|---|---|---|
+| Acceptable Use | Authentication Exchange, Access Control | Preventive |
+| Access Control | Access Control, Authentication Exchange | Preventive and Detective |
+| Data Protection | Encipherment, Digital Signature, Data Integrity | Preventive and Detective |
+| Incident Response | Digital Signature, Notarization, Data Integrity | Detective and Corrective |
+| Backup and Continuity | Encipherment, Data Integrity, Access Control | Preventive and Corrective |
+
+## 3.4 Explanation of Security Mechanisms
+
+1. Encipherment: Converts readable information into encrypted information to prevent unauthorised access.
+
+2. Digital Signature: Verifies the authenticity and integrity of digital information.
+
+3. Access Control: Restricts access to authorised users.
+
+4. Data Integrity: Ensures information remains accurate and unmodified.
+
+5. Authentication Exchange: Verifies the identity of communicating users or systems.
+
+6. Traffic Padding: Adds additional data to communication traffic to make traffic analysis more difficult.
+
+7. Routing Control: Selects secure communication routes to protect information.
+
+8. Notarization: Uses a trusted third party to provide assurance about communication or data-related events.
+
+## 3.5 Policy Enforcement Gap Analysis
+
+A security policy alone cannot guarantee protection. Technical mechanisms are required to enforce the rules.
+
+### Case 1 – Access Control
+
+Policy: Employees must access only authorised information.
+
+Problem: A written rule cannot automatically prevent employees from opening restricted customer records.
+
+Technical Solution: Implement RBAC and authentication mechanisms.
+
+### Case 2 – Data Protection
+
+Policy: Sensitive customer information must remain confidential.
+
+Problem: A written rule cannot automatically encrypt information stored in databases.
+
+Technical Solution: Implement encryption and secure key management.
+
+### Case 3 – Mechanism Without Policy
+
+Example: Encryption without a data protection policy.
+
+Problem: Even if encryption is available, employees may store sensitive information in unauthorised locations or mishandle encryption keys.
+
+Solution: A clear data protection policy must define how encryption is used, who manages keys and which information requires protection.
+
+## 3.6 Incident-Trace Validation
+
+The following table traces three Task 2 incidents against NexaPay's security policies.
+
+| Incident | Applicable Clause | Security Mechanism | Expected Result |
+|---|---|---|---|
+| Wi-Fi Sniffing | Clause 3 – Data Protection | Encipherment | Prevents unauthorised reading of transmitted information |
+| Phishing | Clause 1 and Clause 2 | Authentication Exchange, MFA | Reduces unauthorised account access |
+| Ransomware | Clause 4 and Clause 5 | Data Integrity, Backup and Recovery | Detects the incident and supports system recovery |
+
+### Validation Explanation
+
+1. Wi-Fi Sniffing: Encryption protects sensitive information during transmission.
+
+2. Phishing: Authentication mechanisms and MFA reduce the risk of compromised credentials being used to access accounts.
+
+3. Ransomware: Incident response procedures help contain the incident, while protected backups support recovery.
+
+## 3.7 Conclusion
+
+NexaPay's five-clause security policy establishes clear responsibilities for employees and the security team.
+
+Mapping policies to technical mechanisms ensures that security rules can be practically enforced.
+
+The incident-trace validation demonstrates how policies help prevent, detect and correct security incidents.
+
+---
+
+# TASK 4 – ANALYSE AND CLASSIFY MALWARE SAMPLES (4 MARKS)
+
+## 4.1 Introduction
+
+Malware is malicious software designed to damage computer systems, steal information, disrupt services or gain unauthorised access.
+
+NexaPay faces several malware threats because it manages customer information, financial records, employee devices and network services.
+
+Five quarantined malware samples are analysed below.
+
+## 4.2 Classification of Five Malware Samples
+
+| Sample | Description | Malware Classification | Justification |
+|---|---|---|---|
+| A | Copies itself across the network through an unpatched service without user action | Worm | A worm automatically replicates and spreads across networks. |
+| B | A free PDF-reader installer that opens a backdoor | Trojan | It appears to be legitimate software but performs malicious activities. |
+| C | Code dormant until 31 December that then deletes records | Logic Bomb | It activates when a predefined date or condition is reached. |
+| D | A utility that records keystrokes and sends them out | Spyware / Keylogger | It secretly monitors keyboard activity and collects sensitive information. |
+| E | A program that encrypts files and demands payment | Ransomware | It makes files inaccessible and demands payment for recovery. |
+
+## 4.3 Comparison of Different Malware Types
+
+| Malware Type | Propagation | Payload | Typical Detection Method |
+|---|---|---|---|
+| Virus | Attaches to files and spreads when executed | Damages or modifies files | Antivirus scanning |
+| Worm | Automatically spreads through networks | Consumes resources or disrupts services | Network monitoring and IDS |
+| Trojan | Disguised as legitimate software | Opens backdoors or steals information | EDR and application scanning |
+| Logic Bomb | Activates when a condition is met | Deletes or modifies information | Code auditing and behaviour monitoring |
+| Spyware | Installed through malicious software or other infection methods | Collects private information | Anti-spyware and EDR |
+| Ransomware | Enters through compromised systems or accounts | Encrypts files and demands payment | EDR and unusual file-activity monitoring |
+
+## 4.4 Prevention and Detection Controls
+
+### A. Worm
+
+Prevention:
+- Apply regular security patches.
+- Disable unnecessary network services.
+- Use network segmentation.
+- Maintain updated endpoint protection.
+
+Detection:
+- Monitor unusual network traffic.
+- Use Intrusion Detection Systems (IDS).
+- Monitor unexpected system activity.
+
+### B. Trojan
+
+Prevention:
+- Install software only from trusted sources.
+- Use application allow-listing.
+- Restrict installation permissions.
+- Keep endpoint protection updated.
+
+Detection:
+- Use Endpoint Detection and Response (EDR).
+- Scan downloaded applications.
+- Monitor suspicious background activities.
+
+### C. Logic Bomb
+
+Prevention:
+- Implement secure software development practices.
+- Review source code before deployment.
+- Restrict access to production systems.
+- Apply separation of duties.
+
+Detection:
+- Perform regular code audits.
+- Monitor unusual scheduled activities.
+- Review application changes.
+
+### D. Spyware
+
+Prevention:
+- Use trusted applications.
+- Restrict unnecessary permissions.
+- Apply endpoint protection.
+- Educate employees about suspicious downloads.
+
+Detection:
+- Monitor unusual data transfers.
+- Use anti-spyware software.
+- Monitor endpoint activities through EDR.
+
+### E. Ransomware
+
+Prevention:
+- Use MFA.
+- Apply security patches.
+- Implement network segmentation.
+- Maintain offline and immutable backups.
+- Restrict unnecessary user permissions.
+
+Detection:
+- Use EDR and anti-malware software.
+- Monitor unusual file modifications.
+- Generate alerts for suspicious encryption activity.
+- Monitor abnormal access patterns.
+
+## 4.5 Malware Control Mapping Matrix
+
+| Malware | Preventive Control | Detective Control | Corrective Control |
+|---|---|---|---|
+| Worm | Patching and segmentation | IDS and network monitoring | Isolate affected systems and restore services |
+| Trojan | Application allow-listing | EDR and antivirus | Remove malware and restore trusted software |
+| Logic Bomb | Code review and access restrictions | Code auditing | Restore affected records and investigate changes |
+| Spyware | Endpoint protection and permission restrictions | Anti-spyware and EDR | Remove spyware and reset compromised credentials |
+| Ransomware | MFA, patching and offline backups | EDR and file activity monitoring | Restore clean backups and rebuild affected systems |
+
+## 4.6 Ransomware Lifecycle Timeline
+
+Ransomware can affect NexaPay's transaction ledger, customer information and business operations.
+
+The following timeline identifies the stages of a ransomware incident and the controls that can interrupt the attack.
+
+### Ransomware Lifecycle
+
+Stage 1: Infection
+- Malicious software enters an employee device.
+- Control: Email security, endpoint protection and application allow-listing.
+
+Stage 2: Execution
+- The malicious program begins operating.
+- Control: EDR, application control and restricted permissions.
+
+Stage 3: Encryption
+- Files become inaccessible.
+- Control: Behaviour monitoring, file activity alerts and network segmentation.
+
+Stage 4: Payment Demand
+- The attacker demands payment.
+- Control: Incident response, security alerts and incident containment.
+
+Stage 5: Recovery
+- NexaPay restores affected systems.
+- Control: Offline backups, immutable backups and disaster recovery procedures.
+
+### Ransomware Kill-Chain Timeline Diagram
+
+```text
+        INFECTION
+            |
+            v
+    Email Security
+    Endpoint Protection
+            |
+            v
+        EXECUTION
+            |
+            v
+       EDR Monitoring
+    Application Allow-listing
+            |
+            v
+        ENCRYPTION
+            |
+            v
+     File Activity Alerts
+      Network Segmentation
+            |
+            v
+      PAYMENT DEMAND
+            |
+            v
+      Incident Response
+       System Isolation
+            |
+            v
+         RECOVERY
+            |
+            v
+       Offline Backups
+      Disaster Recovery
+            |
+            v
+     SERVICES RESTORED
+```
+
+## 4.7 Ransomware Lifecycle Control Validation
+
+| Lifecycle Stage | Security Control | Expected Security Result |
+|---|---|---|
+| Infection | Email filtering and endpoint protection | Reduces the chance of malware entering systems |
+| Execution | EDR and application allow-listing | Detects or blocks suspicious execution |
+| Encryption | Behaviour monitoring and segmentation | Detects abnormal file activity and limits spread |
+| Payment Demand | Incident response | Supports containment and investigation |
+| Recovery | Offline and immutable backups | Restores business operations using clean data |
+
+## 4.8 Importance of Malware Protection in NexaPay
+
+Malware protection is essential because NexaPay handles millions of customers and sensitive financial transactions.
+
+The proposed security controls provide the following benefits:
+
+1. Protect customer information from theft.
+2. Prevent malware from spreading across networks.
+3. Reduce unauthorised access to financial records.
+4. Detect suspicious activities quickly.
+5. Minimise business interruptions.
+6. Support recovery after ransomware attacks.
+
+## 4.9 Conclusion
+
+The five malware samples were classified as worm, Trojan, logic bomb, spyware and ransomware.
+
+Each malware type requires suitable preventive, detective and corrective controls.
+
+NexaPay should implement endpoint protection, network segmentation, application allow-listing, regular patching, continuous monitoring and secure backups.
+
+The ransomware lifecycle analysis demonstrates how multiple security controls can interrupt an attack and support business recovery.
+
+---
+
+# OVERALL CONCLUSION
+
+Task 3 establishes five security policies and maps them to suitable technical mechanisms.
+
+Task 4 analyses different malware types and identifies preventive, detective and corrective security controls.
+
+Together, both tasks strengthen the NexaPay security architecture by providing policy enforcement, malware protection, incident response and business continuity.
+
+The proposed framework supports confidentiality, integrity and availability across NexaPay's digital banking platform.
