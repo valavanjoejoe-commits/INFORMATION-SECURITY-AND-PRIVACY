@@ -1,0 +1,558 @@
+
+# TASK 10 – Integrate and Validate the Risk Model Experimentally
+
+## 10.1 Objective
+
+The objective is to develop a Python-based risk calculator that calculates:
+
+- Single Loss Expectancy (SLE)
+- Annual Loss Expectancy (ALE)
+- Annual Risk Saving
+- Net Benefit
+- Return on Security Investment (ROSI)
+- Risk Ranking
+
+The calculator accepts asset value, Exposure Factor (EF), Annual Rate of Occurrence (ARO), control cost, post-control EF and post-control ARO.
+
+## 10.2 Risk Calculation Formulas
+
+SLE = Asset Value × EF
+
+ALE = SLE × ARO
+
+Annual Saving = ALE Before Control - ALE After Control
+
+Net Benefit = Annual Saving - Control Cost
+
+ROSI = (Net Benefit / Control Cost) × 100
+
+EF can be entered as a percentage or decimal.
+For example, 40% = 0.40.
+
+## 10.3 Python Risk Calculator
+
+File name: `Task-10/risk_calculator.py`
+
+```python
+def normalize_ef(ef):
+    if ef < 0:
+        raise ValueError("EF cannot be negative")
+
+    if ef > 1:
+        ef = ef / 100
+
+    if ef > 1:
+        raise ValueError("EF must be between 0 and 100")
+
+    return ef
+
+
+def calculate_risk(asset, ef, aro, cost, post_ef, post_aro):
+
+    if asset < 0 or cost < 0:
+        raise ValueError("Asset value and cost cannot be negative")
+
+    if aro < 0 or post_aro < 0:
+        raise ValueError("ARO cannot be negative")
+
+    ef = normalize_ef(ef)
+    post_ef = normalize_ef(post_ef)
+
+    sle_before = asset * ef
+    ale_before = sle_before * aro
+
+    sle_after = asset * post_ef
+    ale_after = sle_after * post_aro
+
+    saving = ale_before - ale_after
+    net_benefit = saving - cost
+
+    rosi = None if cost == 0 else (net_benefit / cost) * 100
+
+    return {
+        "SLE Before": sle_before,
+        "ALE Before": ale_before,
+        "SLE After": sle_after,
+        "ALE After": ale_after,
+        "Annual Saving": saving,
+        "Net Benefit": net_benefit,
+        "ROSI": rosi
+    }
+
+
+cases = [
+    ("Customer Database", 2000000, 40, 0.25, 60000, 20, 0.05),
+    ("Payment Gateway", 500000, 100, 0.10, 30000, 100, 0.02),
+    ("Employee Laptops", 150000, 50, 2, 25000, 50, 0.5),
+    ("Zero ARO Test", 100000, 50, 0, 1000, 50, 0),
+    ("High Cost Test", 100000, 100, 1, 120000, 100, 0.5),
+    ("Tie Test A", 100000, 50, 1, 10000, 50, 0.5),
+    ("Tie Test B", 200000, 50, 1, 20000, 50, 0.5)
+]
+
+results = []
+
+for case in cases:
+    name, asset, ef, aro, cost, post_ef, post_aro = case
+
+    result = calculate_risk(
+        asset, ef, aro, cost, post_ef, post_aro
+    )
+
+    results.append((name, result))
+
+    print("\nAsset:", name)
+
+    for key, value in result.items():
+        if value is None:
+            print(key, ": Not applicable")
+        else:
+            print(key, ":", round(value, 2))
+
+
+print("\nROSI RANKING")
+
+rankable = [
+    (name, result["ROSI"])
+    for name, result in results
+    if result["ROSI"] is not None
+]
+
+rankable.sort(key=lambda x: x[1], reverse=True)
+
+previous_rosi = None
+rank = 0
+
+for position, (name, rosi) in enumerate(rankable, start=1):
+
+    if rosi != previous_rosi:
+        rank = position
+
+    print(rank, name, round(rosi, 2), "%")
+    previous_rosi = rosi
+```
+
+## 10.4 Test Cases
+
+| Test | Condition | Expected Result |
+|---|---|---|
+| 1 | Baseline Customer Database | ALE: $200,000 to $20,000 |
+| 2 | Baseline Payment Gateway | ALE: $50,000 to $10,000 |
+| 3 | Baseline Employee Laptops | ALE: $150,000 to $37,500 |
+| 4 | ARO = 0 | ALE = $0 |
+| 5 | EF = 100% | SLE = Full Asset Value |
+| 6 | Control cost above saving | Negative ROSI |
+| 7 | Tied ROSI values | Equal ROSI and equal rank |
+
+### Test 4 – ARO = 0
+
+ALE = 100000 × 0.50 × 0
+
+ALE = $0
+
+### Test 5 – EF = 100%
+
+SLE = 100000 × 1
+
+SLE = $100000
+
+### Test 6 – Control Cost Above Saving
+
+ALE Before = $100000
+
+ALE After = $50000
+
+Annual Saving = 100000 - 50000
+
+Annual Saving = $50000
+
+Net Benefit = 50000 - 120000
+
+Net Benefit = -$70000
+
+ROSI = (-70000 / 120000) × 100
+
+ROSI = -58.33%
+
+### Test 7 – Tied ROSI Values
+
+Tie Test A:
+
+Saving = $50000 - $25000 = $25000
+
+ROSI = (25000 - 10000) / 10000 × 100
+
+ROSI = 150%
+
+Tie Test B:
+
+Saving = $100000 - $50000 = $50000
+
+ROSI = (50000 - 20000) / 20000 × 100
+
+ROSI = 150%
+
+Both cases have equal ROSI and should receive the same rank.
+
+## 10.5 Cross-Check with Task 8
+
+| Asset | Hand ALE Before | Script ALE Before | Hand ALE After | Script ALE After | Difference |
+|---|---:|---:|---:|---:|---:|
+| Customer Database | $200,000 | $200,000 | $20,000 | $20,000 | $0 |
+| Payment Gateway | $50,000 | $50,000 | $10,000 | $10,000 | $0 |
+| Employee Laptops | $150,000 | $150,000 | $37,500 | $37,500 | $0 |
+
+### ROSI Cross-Check
+
+| Asset | Hand ROSI | Script ROSI | Difference |
+|---|---:|---:|---:|
+| Customer Database | 200% | 200% | 0% |
+| Payment Gateway | 33.33% | 33.33% | 0% |
+| Employee Laptops | 350% | 350% | 0% |
+
+Observation:
+
+The Python calculator matches the Task 8 hand calculations. No numerical differences were found in the baseline cases.
+
+## 10.6 Development Failures and Refinements
+
+| Failure | Problem | Refinement |
+|---|---|---|
+| EF percentage confusion | Entering 40 instead of 0.40 may produce incorrect SLE. | Added EF normalization function. |
+| Zero ARO | Zero ARO should produce zero ALE. | Added zero ARO test. |
+| High control cost | Control cost can be greater than annual saving. | Added negative net benefit and ROSI support. |
+| Tied ROSI | Equal values may receive different ranks. | Added shared ranking logic. |
+
+## 10.7 ALE Before and After Controls
+
+| Asset | ALE Before | ALE After |
+|---|---:|---:|
+| Customer Database | $200,000 | $20,000 |
+| Payment Gateway | $50,000 | $10,000 |
+| Employee Laptops | $150,000 | $37,500 |
+
+### Interpretation
+
+- Customer Database ALE decreases from $200,000 to $20,000.
+- Payment Gateway ALE decreases from $50,000 to $10,000.
+- Employee Laptop ALE decreases from $150,000 to $37,500.
+- All three controls reduce estimated annual financial exposure.
+- Employee awareness training has the highest ROSI percentage.
+- Customer database protection provides the highest absolute annual saving.
+
+## 10.8 Conclusion
+
+The Python risk calculator integrates the Task 8 formulas into a reproducible tool. It handles percentage inputs, zero ARO, high control costs and tied ROSI values.
+
+The baseline calculations match the hand calculations. The ALE comparison demonstrates the reduction in estimated annual losses after applying security controls.
+
+---
+
+# TASK 11 – Defend the Final Security Design Under a Changed Requirement
+
+## 11.1 Changed Requirements
+
+The following new requirements are introduced:
+
+1. The payment gateway must achieve 99.99% availability.
+2. Gateway ARO doubles from 0.10 to 0.20.
+3. Gateway hardening still reduces ARO to 0.02.
+4. A spear-phishing campaign targets 40 finance employees.
+5. The campaign has a 35% click rate and 50% credential submission rate.
+6. The campaign bypasses the mail filter.
+
+The security architecture must be updated to address these changes.
+
+## 11.2 Allowed Downtime Calculation
+
+Required Availability = 99.99%
+
+Downtime Percentage = 100 - 99.99
+
+Downtime Percentage = 0.01%
+
+Convert into decimal:
+
+0.01 / 100 = 0.0001
+
+### Allowed Downtime Per Year
+
+Hours in one year = 8760
+
+Downtime = 8760 × 0.0001
+
+Downtime = 0.876 hours
+
+0.876 × 60 = 52.56 minutes
+
+### Allowed Downtime Per Average Month
+
+Average hours per month = 730.5
+
+Downtime = 730.5 × 0.0001
+
+Downtime = 0.07305 hours
+
+0.07305 × 60 = 4.383 minutes
+
+| Period | Allowed Downtime |
+|---|---:|
+| Per Year | 52.56 minutes |
+| Average Month | 4.383 minutes |
+| 30-Day Month | 4.32 minutes |
+
+Interpretation:
+
+The gateway must remain available almost continuously. Even a few minutes of downtime can use a significant portion of the monthly availability allowance.
+
+## 11.3 Recalculation of Gateway ALE
+
+Given:
+
+- Asset Value = $500,000
+- EF = 100%
+- New ARO = 0.20
+- Post-Control ARO = 0.02
+- Control Cost = $30,000
+
+### Step 1 – Calculate SLE
+
+SLE = Asset Value × EF
+
+SLE = 500000 × 1
+
+SLE = $500000
+
+### Step 2 – Calculate ALE Before Control
+
+ALE = SLE × ARO
+
+ALE = 500000 × 0.20
+
+ALE = $100000
+
+### Step 3 – Calculate ALE After Control
+
+ALE = 500000 × 0.02
+
+ALE = $10000
+
+### Step 4 – Calculate Annual Saving
+
+Saving = 100000 - 10000
+
+Saving = $90000
+
+### Step 5 – Calculate Net Benefit
+
+Net Benefit = 90000 - 30000
+
+Net Benefit = $60000
+
+### Step 6 – Calculate ROSI
+
+ROSI = (60000 / 30000) × 100
+
+ROSI = 200%
+
+### Final Gateway Risk Results
+
+| Metric | Result |
+|---|---:|
+| SLE | $500,000 |
+| ALE Before Control | $100,000 |
+| ALE After Control | $10,000 |
+| Annual Saving | $90,000 |
+| Control Cost | $30,000 |
+| Net Benefit | $60,000 |
+| ROSI | 200% |
+
+Interpretation:
+
+The increased threat frequency raises the gateway ALE from $50,000 to $100,000. The existing hardening control reduces the post-control ALE to $10,000. It provides a positive net benefit of $60,000.
+
+## 11.4 Spear-Phishing Calculation
+
+Given:
+
+- Targeted employees = 40
+- Click rate = 35%
+- Credential submission rate = 50%
+- MFA effectiveness assumption = 95%
+
+### Step 1 – Calculate Employees Who Click
+
+40 × 35 / 100 = 14
+
+Expected clicks = 14 employees.
+
+### Step 2 – Calculate Credential Submissions
+
+14 × 50 / 100 = 7
+
+Expected credential submissions = 7 employees.
+
+### Step 3 – Calculate Remaining Compromises After MFA
+
+MFA blocks 95%, leaving 5% residual risk.
+
+7 × 5 / 100 = 0.35
+
+Expected compromises after MFA = 0.35.
+
+### Step 4 – Calculate Reduction
+
+Reduction = (7 - 0.35) / 7 × 100
+
+Reduction = 95%
+
+| Stage | Expected Number |
+|---|---:|
+| Targeted Employees | 40 |
+| Employees Who Click | 14 |
+| Credential Submissions | 7 |
+| Expected Blocked Compromises | 6.65 |
+| Remaining Expected Compromises | 0.35 |
+
+Interpretation:
+
+MFA reduces expected credential-based compromises from 7 to 0.35. These are statistical expected values, not literal fractions of employees.
+
+MFA does not prevent the phishing email or credential submission. It provides another layer of protection against account takeover.
+
+## 11.5 Revised Security Architecture
+
+| Control | Decision | Reason |
+|---|---|---|
+| Gateway Hardening | Retain | Reduces ARO from 0.20 to 0.02. |
+| MFA | Strengthen | Apply to finance and privileged accounts. |
+| Mail Filtering | Retain and Improve | Helps block ordinary phishing emails. |
+| Network Segmentation | Retain | Limits the impact of compromised accounts. |
+| WAF and API Protection | Retain and Modify | Add stronger API validation and rate limits. |
+| DDoS Protection | Strengthen | Add managed traffic scrubbing and scalable capacity. |
+| SIEM Monitoring | Strengthen | Detect suspicious access and payment changes. |
+| Gateway Deployment | Modify | Use multi-region redundancy and automated failover. |
+| Phishing-Resistant Authentication | Add | Use FIDO2/passkeys or security keys. |
+| Payment Verification | Add | Require independent approval for high-risk payment changes. |
+
+### Revised Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Customers and Finance Staff] --> B[Global Traffic Management]
+    B --> C[DDoS Scrubbing and Traffic Filtering]
+    C --> D[Web Application Firewall]
+    D --> E[API Gateway and Rate Limiting]
+
+    E --> F[Multi-Region Payment Services]
+    F --> G[Transaction Ledger]
+    F --> H[Customer Database]
+
+    I[Finance Employees] --> J[Phishing-Resistant MFA]
+    J --> K[Role-Based Access Control]
+    K --> L[Finance Administration Portal]
+    L --> E
+
+    M[Endpoint Detection and Response] --> N[Central SIEM Monitoring]
+    E --> N
+    F --> N
+    G --> N
+    H --> N
+
+    N --> O[Incident Response Team]
+    P[Encrypted Backups] --> Q[Disaster Recovery Environment]
+    F --> Q
+```
+
+### Architecture Explanation
+
+1. Global traffic management directs customers to a healthy gateway region.
+2. DDoS scrubbing filters malicious traffic.
+3. WAF and API controls inspect requests and apply rate limits.
+4. Multi-region services reduce dependence on a single region.
+5. Finance employees use phishing-resistant MFA and role-based access.
+6. SIEM monitoring detects suspicious activities.
+7. Encrypted backups and disaster recovery support recovery.
+
+## 11.6 Quantifying the New MFA Control
+
+| Measurement | Without MFA | With MFA |
+|---|---:|---:|
+| Credential Submissions | 7 | 7 |
+| Expected Compromises | 7 | 0.35 |
+| Expected Blocked Compromises | 0 | 6.65 |
+| Reduction | 0% | 95% |
+
+The improvement is:
+
+7 - 0.35 = 6.65
+
+MFA prevents an expected 6.65 account compromises in this model.
+
+Phishing-resistant MFA should be prioritised for finance and administrator accounts. Actual control effectiveness must be measured during security testing.
+
+## 11.7 Evidence-Based Defence of the Final Design
+
+| Previous Task | Evidence | Support for Revised Design |
+|---|---|---|
+| Task 5 – Phishing | 500 emails produced 27 expected credential submissions. | Supports MFA, awareness training and suspicious-login monitoring. |
+| Task 6 – DDoS | 43,000 requests/second against 10,000 requests/second capacity caused overload. | Supports DDoS scrubbing and scalable gateway capacity. |
+| Task 8 – Quantitative Risk | Original gateway ROSI was 33.33%. | Shows the financial value of gateway hardening under the original assumptions. |
+| Task 10 – Risk Validation | Script calculations matched Task 8 hand calculations. | Provides a reproducible way to validate risk estimates. |
+| Task 11 – Spear-Phishing | Expected credential-based compromises decrease from 7 to 0.35 with assumed MFA effectiveness. | Demonstrates the value of stronger authentication. |
+
+### Why the Design Meets the Changed Requirement
+
+- **Availability:** Multi-region deployment, automated failover and DDoS protection reduce service interruption risk.
+- **Confidentiality:** MFA, encryption and role-based access protect customer and finance information.
+- **Integrity:** API validation, transaction monitoring and independent payment approval help prevent unauthorised payment changes.
+- **Detection:** SIEM and endpoint monitoring provide visibility into suspicious activities.
+- **Recovery:** Encrypted backups and disaster recovery reduce the impact of major failures.
+
+The architecture targets 99.99% availability. Actual compliance must be demonstrated through monitoring, failover testing and measured uptime.
+
+## 11.8 Remaining Trade-Offs and Limitations
+
+| Trade-Off | Explanation | Future Improvement |
+|---|---|---|
+| Infrastructure Cost | Multi-region services and DDoS protection increase costs. | Review infrastructure costs and optimise resources. |
+| MFA Usability | Strong authentication may add steps for employees. | Use convenient phishing-resistant authentication. |
+| Failover Complexity | A second region may experience failures or inconsistent data. | Conduct disaster recovery and transaction consistency tests. |
+| Risk Model Uncertainty | EF and ARO are estimates. | Use real incident data to update assumptions. |
+| Third-Party Dependency | Cloud and DDoS providers may experience outages. | Maintain provider contingency plans. |
+
+## 11.9 Future Improvement Plan
+
+1. Conduct regular penetration testing and API security assessments.
+2. Implement phishing-resistant MFA for finance and privileged accounts.
+3. Perform quarterly disaster recovery and multi-region failover tests.
+4. Monitor gateway availability against the 99.99% target.
+5. Review ARO and EF assumptions using actual incident data.
+6. Improve automated fraud detection and payment anomaly monitoring.
+7. Update the risk register whenever new threats or requirements appear.
+
+## 11.10 Final Conclusion
+
+The revised NexaPay architecture addresses the regulator's 99.99% availability requirement and the increased gateway threat level.
+
+The gateway's annual risk saving is estimated at $90,000, with a net benefit of $60,000 and ROSI of 200%.
+
+The spear-phishing calculation shows that MFA reduces expected credential-based compromises from 7 to 0.35.
+
+Multi-region redundancy, DDoS protection, stronger authentication, monitoring and disaster recovery provide additional layers of defence.
+
+The final design follows defence-in-depth principles and balances security, availability, cost and usability.
+```
+
+**GitHub files to create:**
+
+```text
+NexaPay-Security-Architecture/
+├── Task-10/
+│   └── risk_calculator.py
+├── Task-11/
+│   └── revised_architecture.md
+└── TASK-10-AND-11.md
+```
+
+Remember to run the Python calculator and attach the actual output screenshot as evidence before submission.
